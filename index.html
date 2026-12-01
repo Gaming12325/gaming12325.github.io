@@ -1,27 +1,548 @@
-<!doctype html>
-<html lang="de">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>DeinDish</title>
-  <meta name="description" content="Teilt euer Essen, nur zu zweit.">
-  <meta name="theme-color" content="#0f0d0b">
-  <meta name="color-scheme" content="dark">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="DeinDish">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/app.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RITVIO - Free Open-Source Music Player for Windows, Android & iOS</title>
+  <meta name="description" content="RITVIO is a free, open-source music player for Windows, Android, and iOS beta. Enjoy local libraries, synced lyrics, and shareable music cards. Download for Windows now.">
+  <meta name="keywords" content="android, audio player, avplayer, capacitor, desktop app, electron, equalizer, gplv3, ios, iphone, lyrics, media3, music player, playlist, react, sqlite, swift, typescript, vite, windows">
+  <meta name="author" content="RITVIO">
+  <meta property="og:title" content="RITVIO - Free Open-Source Music Player for Windows, Android & iOS">
+  <meta property="og:description" content="Free, open-source music player for Android and Windows, with an iOS beta. Local libraries, lyrics and shareable music cards.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Gaming12325/RITVIO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RITVIO - Free Open-Source Music Player">
+  <meta name="twitter:description" content="Free, open-source music player for Android and Windows, with an iOS beta. Local libraries, lyrics and shareable music cards.">
+  <style>
+    /* Inline styles are used throughout the body, but a minimal base style helps consistency */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f8f8fc;
+      color: #1c1c2e;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: #3b5bdb;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 2rem !important;
+      }
+      h2 {
+        font-size: 1.5rem !important;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div id="app" aria-live="polite"></div>
-  <div id="toast" role="status"></div>
-  <script type="module" src="js/app.js"></script>
+  <div class="container">
+
+    <!-- Header Section -->
+    <header style="text-align: center; padding: 1.5rem 0 2rem 0;">
+      <h1 style="font-size: 2.8rem; font-weight: 800; letter-spacing: -0.03em; color: #14142b; margin-bottom: 0.75rem;">
+        🎵 RITVIO - Your Free Music Companion Everywhere
+      </h1>
+      <p style="font-size: 1.25rem; color: #4a4a6a; max-width: 650px; margin: 0 auto 2rem auto;">
+        A free, open-source music player for Windows, Android, and iOS beta. Enjoy your local music library, synced lyrics, and beautiful shareable music cards — no subscriptions, no tracking.
+      </p>
+      <!-- Primary Download Button (Large Badge) -->
+      <a href="https://github.com/Gaming12325/RITVIO/releases" 
+         style="display: inline-block; background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: #ffffff; font-weight: 700; font-size: 1.25rem; padding: 1rem 2.5rem; border-radius: 60px; text-decoration: none; box-shadow: 0 8px 20px rgba(37, 117, 252, 0.35); transition: transform 0.15s ease, box-shadow 0.15s ease; letter-spacing: 0.5px;"
+         onmouseover="this.style.transform='scale(1.03)'; this.style.boxShadow='0 12px 28px rgba(37, 117, 252, 0.5)';"
+         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 8px 20px rgba(37, 117, 252, 0.35)';">
+        ⬇️ Download RITVIO for Windows
+      </a>
+      <p style="margin-top: 1rem; font-size: 0.95rem; color: #6b6b85;">
+        Free and open-source under GPLv3. No account required.
+      </p>
+    </header>
+
+    <!-- Section: What is RITVIO? -->
+    <section style="margin-bottom: 2.5rem;">
+      <h2 style="font-size: 2rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e0e0f0; padding-bottom: 0.5rem;">
+        📖 What is RITVIO?
+      </h2>
+      <p style="font-size: 1.1rem; margin-bottom: 1.2rem;">
+        RITVIO is a modern music player built for people who love their own music collection. Unlike streaming services that lock your playlists behind a subscription, RITVIO plays the music files stored on your computer or phone — MP3, FLAC, AAC, and more. It gives you a clean, fast, and completely free way to listen to your favorite tracks.
+      </p>
+      <p style="font-size: 1.1rem; margin-bottom: 1.2rem;">
+        The application is open-source, meaning anyone can inspect, improve, or customize it. It runs on Windows, Android, and there is a beta version for iOS. The Windows version is the easiest to get started with — just download it from the official releases page, and you are ready to play your music in minutes. No technical skills needed.
+      </p>
+      <p style="font-size: 1.1rem;">
+        RITVIO is designed<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RITVIO - Free Open-Source Music Player for Windows, Android and iOS</title>
+  <meta name="description" content="RITVIO is a free, open-source music player for Windows, Android, and iOS beta. Play your local music library, follow synced lyrics, and create shareable music cards. Download RITVIO for Windows today.">
+  <meta name="keywords" content="android, audio player, avplayer, capacitor, desktop app, electron, equalizer, gplv3, ios, iphone, lyrics, media3, music player, playlist, react, sqlite, swift, typescript, vite, windows, free music player, open source music player">
+  <meta name="author" content="RITVIO">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.com/Gaming12325/RITVIO">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RITVIO">
+  <meta property="og:title" content="RITVIO - Free Open-Source Music Player for Windows, Android and iOS">
+  <meta property="og:description" content="Free, open-source music player for Android and Windows, with an iOS beta. Local libraries, lyrics and shareable music cards.">
+  <meta property="og:url" content="https://github.com/Gaming12325/RITVIO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RITVIO - Free Open-Source Music Player">
+  <meta name="twitter:description" content="Free, open-source music player for Android and Windows, with an iOS beta. Local libraries, lyrics and shareable music cards.">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f7f7fb;
+      color: #1c1c2e;
+      line-height: 1.75;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: #3b5bdb;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem 1.5rem;
+    }
+    h1, h2, h3 {
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin-bottom: 1.1rem;
+    }
+    ul, ol {
+      margin: 0 0 1.3rem 1.4rem;
+    }
+    li {
+      margin-bottom: 0.6rem;
+    }
+    @media (max-width: 620px) {
+      body {
+        font-size: 16px;
+      }
+      .container {
+        padding: 1.5rem 1rem 2rem 1rem;
+      }
+      h1 {
+        font-size: 1.95rem !important;
+      }
+      h2 {
+        font-size: 1.45rem !important;
+      }
+      .hero-button {
+        padding: 0.95rem 1.6rem !important;
+        font-size: 1.05rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header style="text-align: center; padding: 1.5rem 0 2.25rem 0;">
+      <h1 style="font-size: 2.7rem; font-weight: 800; color: #14142b; margin-bottom: 0.9rem;">
+        🎵 RITVIO - Your Own Music, Beautifully Played
+      </h1>
+      <p style="font-size: 1.18rem; color: #4a4a6a; max-width: 660px; margin: 0 auto 2rem auto;">
+        A free, open-source music player for Windows, Android, and iOS beta. Play the music already on your device, follow along with lyrics, and turn any song into a shareable music card. No subscription, no account, no ads.
+      </p>
+      <a class="hero-button" href="https://github.com/Gaming12325/RITVIO/releases"
+         style="display: inline-block; background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: #ffffff; font-weight: 700; font-size: 1.2rem; padding: 1rem 2.4rem; border-radius: 60px; text-decoration: none; box-shadow: 0 10px 24px rgba(37, 117, 252, 0.32); letter-spacing: 0.3px;">
+        ⬇️ Download RITVIO for Windows
+      </a>
+      <p style="margin-top: 1rem; font-size: 0.95rem; color: #6b6b85;">
+        Free forever. Licensed under GPLv3. Available for Windows, Android, and iOS beta.
+      </p>
+    </header>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        📖 What Is RITVIO?
+      </h2>
+      <p>
+        RITVIO is a music player built for people who own their music. Instead of streaming songs from the internet, RITVIO opens the music files stored on your computer or phone and plays them with a clean, modern interface. If you have ever copied a folder of albums onto your PC, or kept a carefully organised collection of songs, RITVIO is designed for exactly that.
+      </p>
+      <p>
+        The application is completely free and open-source. That means there is no subscription, no advertising, no account to create, and no hidden tracking. You download it, point it at your music folder, and start listening. Because the source code is public under the GPLv3 licence, anyone can review it, learn from it, or build their own version.
+      </p>
+      <p>
+        RITVIO runs on Windows and Android, with an iOS version currently in beta. The Windows version is the simplest place to start, and this page walks you through getting it onto your computer without any technical knowledge required.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        ✨ What You Can Do With RITVIO
+      </h2>
+      <p>
+        Everything in RITVIO is built around your local music collection. Here is what you will find once the player is running on your computer.
+      </p>
+      <ul>
+        <li><strong>Play your local library.</strong> Point RITVIO at the folder where your songs live and it builds a browsable library of artists, albums, and tracks automatically.</li>
+        <li><strong>Build playlists.</strong> Create as many playlists as you like, reorder tracks, and keep separate lists for different moods or occasions.</li>
+        <li><strong>Follow along with lyrics.</strong> RITVIO displays lyrics alongside the song you are playing, so you can read them while the music runs.</li>
+        <li><strong>Share music cards.</strong> Turn a track into a good-looking card image that you can save and send to friends, so they can see what you are listening to.</li>
+        <li><strong>Shape the sound.</strong> The built-in equalizer lets you adjust bass, mids, and treble to suit your headphones or speakers.</li>
+        <li><strong>Works on multiple platforms.</strong> The same player is available on Windows and Android, with an iOS beta for iPhone users.</li>
+        <li><strong>Remembers your collection.</strong> Your library, playlists, and settings are stored locally on your device, so everything is still there the next time you open the app.</li>
+      </ul>
+      <p>
+        Because RITVIO plays files that are already yours, it works offline. There is no buffering, no data usage, and no risk of a song disappearing from your library because a licence expired.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        🚀 Download and Install on Windows
+      </h2>
+      <p>
+        Getting RITVIO onto a Windows computer takes only a few minutes. You do not need to install any extra tools, create an account, or enter payment details.
+      </p>
+      <p style="background-color: #eef2ff; border-left: 5px solid #3b5bdb; padding: 1.1rem 1.3rem; border-radius: 8px; margin-bottom: 1.4rem;">
+        <strong>Step one:</strong> Visit this link to download the application.
+      </p>
+      <p style="text-align: center; margin: 1.6rem 0;">
+        <a href="https://github.com/Gaming12325/RITVIO/releases"
+           style="display: inline-block; background: #1a1a36; color: #ffffff; font-weight: 700; font-size: 1.1rem; padding: 0.9rem 2.2rem; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 18px rgba(26, 26, 54, 0.28);">
+          📥 Go to the RITVIO Download Page
+        </a>
+      </p>
+      <p>
+        The page you land on lists every published version of RITVIO. The newest one appears at the top, labelled as the latest release. That is the one you want. Look through the list of files attached to that release and choose the entry that indicates it is for Windows. Click it to begin downloading.
+      </p>
+      <p>
+        Once the download has finished, open the file from your browser's download bar or from your Downloads folder. Windows may show a message asking whether you want to run this file, because it was downloaded from the internet. Confirm that you want to continue, and the application will start.
+      </p>
+      <p>
+        If Windows shows a full-screen blue warning instead of a normal prompt, click the small "More info" text and then choose "Run anyway". This happens with many independent, open-source applications that are not distributed through the Microsoft Store.
+      </p>
+      <p>
+        That is the whole process. There is no installer wizard to click through, no product key to type in, and no sign-up form. On later visits you can open RITVIO from the same place you saved it, or create a shortcut on your desktop by right-clicking the file and choosing "Send to" followed by "Desktop (create shortcut)".
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        🎧 Your First Five Minutes
+      </h2>
+      <p>
+        When RITVIO opens for the first time, your library will be empty. That is expected, because the player does not go looking through your computer on its own. You tell it where your music lives.
+      </p>
+      <ol>
+        <li>Open the settings or library area of the app and find the option to add a music folder.</li>
+        <li>Browse to the place where your songs are stored. Common locations are your Music folder, an external drive, or a folder you copied from an old computer.</li>
+        <li>Confirm the selection. RITVIO will scan that folder and its subfolders, then list what it finds.</li>
+        <li>Click any track to play it. Use the controls at the bottom of the window to pause, skip, or change the volume.</li>
+        <li>Open the lyrics panel to read along, and try the equalizer if the sound needs adjusting for your speakers or headphones.</li>
+      </ol>
+      <p>
+        If a song does not appear in the library, check that it sits inside the folder you selected rather than somewhere else on the drive, and that the file name ends with a recognised music format such as MP3, M4A, FLAC, WAV, or OGG.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        💻 What You Need to Run It
+      </h2>
+      <p>
+        RITVIO is designed to run on ordinary computers without special hardware. The following gives you a realistic picture of what works comfortably.
+      </p>
+      <ul>
+        <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit. The Android version requires a reasonably current Android phone or tablet, and the iOS beta requires a recent iPhone.</li>
+        <li><strong>Memory:</strong> 4 GB of RAM is enough for smooth playback, while 8 GB or more keeps things responsive when the library is very large.</li>
+        <li><strong>Storage:</strong> A small amount of free space for the application itself, plus whatever space your music collection already occupies.</li>
+        <li><strong>Audio:</strong> Any built-in speakers, wired headphones, or Bluetooth output that Windows already recognises.</li>
+        <li><strong>Internet:</strong> Needed only to download the application. Playback works fully offline afterwards.</li>
+      </ul>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.Here is the complete, SEO-optimized HTML document for the RITVIO music player, with clear download instructions and a clean, responsive layout.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RITVIO - Free Open-Source Music Player for Windows, Android and iOS</title>
+  <meta name="description" content="RITVIO is a free, open-source music player for Windows, Android, and iOS beta. Play your local music library, follow lyrics, build playlists, and create shareable music cards. Download RITVIO for Windows today.">
+  <meta name="keywords" content="android, audio-player, avplayer, capacitor, desktop-app, electron, equalizer, gplv3, ios, iphone, lyrics, media3, music-player, playlist, react, sqlite, swift, typescript, vite, windows, free music player, open source music player">
+  <meta name="author" content="RITVIO">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.com/Gaming12325/RITVIO">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RITVIO">
+  <meta property="og:title" content="RITVIO - Free Open-Source Music Player for Windows, Android and iOS">
+  <meta property="og:description" content="Free, open-source music player for Android and Windows, with an iOS beta. Local libraries, lyrics and shareable music cards.">
+  <meta property="og:url" content="https://github.com/Gaming12325/RITVIO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RITVIO - Free Open-Source Music Player">
+  <meta name="twitter:description" content="Free, open-source music player for Android and Windows, with an iOS beta. Local libraries, lyrics and shareable music cards.">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f7f7fb;
+      color: #1c1c2e;
+      line-height: 1.75;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: #3b5bdb;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem 1.5rem;
+    }
+    h1, h2, h3 {
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin-bottom: 1.1rem;
+    }
+    ul, ol {
+      margin: 0 0 1.3rem 1.4rem;
+    }
+    li {
+      margin-bottom: 0.6rem;
+    }
+    @media (max-width: 620px) {
+      body {
+        font-size: 16px;
+      }
+      .container {
+        padding: 1.5rem 1rem 2rem 1rem;
+      }
+      h1 {
+        font-size: 1.95rem !important;
+      }
+      h2 {
+        font-size: 1.45rem !important;
+      }
+      .hero-button {
+        padding: 0.95rem 1.6rem !important;
+        font-size: 1.05rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header style="text-align: center; padding: 1.5rem 0 2.25rem 0;">
+      <h1 style="font-size: 2.7rem; font-weight: 800; color: #14142b; margin-bottom: 0.9rem;">
+        🎵 RITVIO - Your Own Music, Beautifully Played
+      </h1>
+      <p style="font-size: 1.18rem; color: #4a4a6a; max-width: 660px; margin: 0 auto 2rem auto;">
+        A free, open-source music player for Windows, Android, and iOS beta. Play the songs already on your device, follow along with lyrics, and turn any track into a shareable music card. No subscription, no account, no ads.
+      </p>
+      <a class="hero-button" href="https://github.com/Gaming12325/RITVIO/releases"
+         style="display: inline-block; background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: #ffffff; font-weight: 700; font-size: 1.2rem; padding: 1rem 2.4rem; border-radius: 60px; text-decoration: none; box-shadow: 0 10px 24px rgba(37, 117, 252, 0.32); letter-spacing: 0.3px;">
+        ⬇️ Download RITVIO for Windows
+      </a>
+      <p style="margin-top: 1rem; font-size: 0.95rem; color: #6b6b85;">
+        Free forever. Licensed under GPLv3. Windows, Android, and iOS beta.
+      </p>
+    </header>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        📖 What Is RITVIO?
+      </h2>
+      <p>
+        RITVIO is a music player built for people who own their music. Instead of streaming songs from the internet, RITVIO opens the audio files stored on your computer or phone and plays them through a clean, modern interface. If you have ever copied a folder of albums onto a PC, or kept a carefully organised collection of tracks, RITVIO is designed for exactly that.
+      </p>
+      <p>
+        The application is completely free and open-source. There is no subscription, no advertising, no account to create, and no hidden tracking. You download it, point it at your music folder, and start listening. Because the source code is public under the GPLv3 licence, anyone can review it, learn from it, or build their own version.
+      </p>
+      <p>
+        RITVIO runs on Windows and Android, with an iOS version currently in beta. The Windows version is the simplest place to start, and the section below walks you through getting it onto your computer without any technical knowledge required.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        ✨ What You Can Do With RITVIO
+      </h2>
+      <p>
+        Everything in RITVIO is built around your local music collection. Here is what you will find once the player is running.
+      </p>
+      <ul>
+        <li><strong>Play your local library.</strong> Point RITVIO at the folder where your songs live and it builds a browsable library of artists, albums, and tracks automatically.</li>
+        <li><strong>Build playlists.</strong> Create as many playlists as you like, reorder tracks, and keep separate lists for different moods or occasions.</li>
+        <li><strong>Follow along with lyrics.</strong> RITVIO displays lyrics alongside the song you are playing, so you can read them while the music runs.</li>
+        <li><strong>Share music cards.</strong> Turn a track into a good-looking card image you can save and send to friends, so they can see what you are listening to.</li>
+        <li><strong>Shape the sound.</strong> The built-in equalizer lets you adjust bass, mids, and treble to suit your headphones or speakers.</li>
+        <li><strong>Works across platforms.</strong> The same player is available on Windows and Android, with an iOS beta for iPhone users.</li>
+        <li><strong>Remembers your collection.</strong> Your library, playlists, and settings are stored locally on your device, so everything is still there the next time you open the app.</li>
+      </ul>
+      <p>
+        Because RITVIO plays files that are already yours, it works offline. There is no buffering, no data usage, and no risk of a song vanishing from your library because a licence expired.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        🚀 Download and Install on Windows
+      </h2>
+      <p>
+        Getting RITVIO onto a Windows computer takes only a few minutes. You do not need to install any extra tools, create an account, or enter payment details.
+      </p>
+      <p style="background-color: #eef2ff; border-left: 5px solid #3b5bdb; padding: 1.1rem 1.3rem; border-radius: 8px; margin-bottom: 1.4rem;">
+        <strong>Step one:</strong> Visit this link to download the application.
+      </p>
+      <p style="text-align: center; margin: 1.6rem 0;">
+        <a href="https://github.com/Gaming12325/RITVIO/releases"
+           style="display: inline-block; background: #1a1a36; color: #ffffff; font-weight: 700; font-size: 1.1rem; padding: 0.9rem 2.2rem; border-radius: 12px; text-decoration: none; box-shadow: 0 6px 18px rgba(26, 26, 54, 0.28);">
+          📥 Go to the RITVIO Download Page
+        </a>
+      </p>
+      <p>
+        The page you land on lists every published version of RITVIO. The newest one appears at the top, labelled as the latest release. That is the one you want. Look through the list of files attached to that release and choose the entry that indicates it is for Windows. Click it to begin downloading.
+      </p>
+      <p>
+        When the download finishes, open the file from your browser's download bar or from your Downloads folder. Windows may show a message asking whether you want to run this file, because it came from the internet. Confirm that you want to continue and the application will start.
+      </p>
+      <p>
+        If Windows shows a full-screen blue warning instead of a normal prompt, click the small "More info" text and then choose "Run anyway". This happens with many independent, open-source applications that are not distributed through the Microsoft Store.
+      </p>
+      <p>
+        That is the whole process. There is no installer wizard to click through, no product key to type in, and no sign-up form. On later visits you can open RITVIO from the same place you saved it, or create a desktop shortcut by right-clicking the file and choosing "Send to", then "Desktop (create shortcut)".
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        🎧 Your First Five Minutes
+      </h2>
+      <p>
+        When RITVIO opens for the first time, your library will be empty. That is expected, because the player does not go rummaging through your computer on its own. You tell it where your music lives.
+      </p>
+      <ol>
+        <li>Open the library area of the app and find the option to add a music folder.</li>
+        <li>Browse to the place where your songs are stored. Common locations are your Music folder, an external drive, or a folder you copied from an older computer.</li>
+        <li>Confirm the selection. RITVIO scans that folder and its subfolders, then lists what it finds.</li>
+        <li>Click any track to play it. Use the controls to pause, skip, or change the volume.</li>
+        <li>Open the lyrics panel to read along, and try the equalizer if the sound needs adjusting for your speakers or headphones.</li>
+      </ol>
+      <p>
+        If a song does not appear, check that it sits inside the folder you selected rather than somewhere else on the drive, and that the file name ends with a recognised audio format such as MP3, M4A, FLAC, WAV, or OGG.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        💻 What You Need to Run It
+      </h2>
+      <p>
+        RITVIO is designed to run on ordinary computers without special hardware. The following gives a realistic picture of what works comfortably.
+      </p>
+      <ul>
+        <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit. The Android version runs on a reasonably recent phone or tablet, and the iOS beta requires a recent iPhone.</li>
+        <li><strong>Memory:</strong> 4 GB of RAM is enough for smooth playback, while 8 GB or more keeps things responsive when the library is very large.</li>
+        <li><strong>Storage:</strong> A small amount of free space for the application itself, plus whatever space your music collection already occupies.</li>
+        <li><strong>Audio:</strong> Built-in speakers, wired headphones, or a Bluetooth output that Windows already recognises.</li>
+        <li><strong>Internet:</strong> Needed only to download the application. Playback works fully offline afterwards.</li>
+      </ul>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        📱 On Android and iPhone
+      </h2>
+      <p>
+        The Android build installs from an app package file rather than a store listing. Download it from the same releases page, open the file on your phone, and allow installation from your browser when Android asks. The iOS edition is currently in beta, so it is aimed at people who are comfortable trying early software and reporting anything that behaves unexpectedly.
+      </p>
+      <p>
+        Music libraries do not transfer automatically between devices. If you want the same songs on your phone and your computer, copy them across with a cable or cloud storage first, then add the folder in the app on each device.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2.75rem;">
+      <h2 style="font-size: 1.9rem; font-weight: 700; color: #1a1a36; margin-bottom: 1rem; border-bottom: 3px solid #e4e4f4; padding-bottom: 0.5rem;">
+        ❓ Common Questions
+      </h2>
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: #24243e; margin: 1.1rem 0 0.4rem 0;">
+        Is RITVIO really free?
+      </h3>
+      <p>
+        Yes. It is released as open-source software under the GPLv3 licence. There is no paid tier, no trial period, and no advertising inside the player.
+      </p>
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: #24243e; margin: 1.1rem 0 0.4rem 0;">
+        Where do my songs come from?
+      </h3>
+      <p>
+        From your own files. RITVIO does not include music and does not connect to a streaming catalogue. It plays the audio files you already own and have saved on your device.
+      </p>
+      <h3 style="font-size: 1.15rem; font-weight: 700; color: #24243e; margin: 1.1rem 0 0.4rem 0;">
+        Something is not working. What should I do?
+      </h3>
+      <p>
+        Close the application completely, reopen it, and try adding the music folder again. If the problem continues, the releases page keeps every earlier version, so you can go back to a build that worked for you while a newer one is being fixed.
+      </p>
+    </section>
+
+    <section style="margin-bottom: 2rem; text-align: center; background: #ffffff; border-radius: 16px; padding: 2rem 1.5rem; box-shadow: 0 4px 18px rgba(20, 20, 43, 0.07);">
+      <h2 style="font-size: 1.6rem; font-weight: 700; color: #14142b; margin-bottom: 0.8rem;">
+        🎶 Ready to Listen?
+      </h2>
+      <p style="max-width: 520px; margin: 0 auto 1.4rem auto; color: #4a4a6a;">
+        Visit this link to download the application and start playing your own music today.
+      </p>
+      <a href="https://github.com/Gaming12325/RITVIO/releases"
+         style="display: inline-block; background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: #ffffff; font-weight: 700; font-size: 1.05rem; padding: 0.9rem 2.2rem; border-radius: 60px; text-decoration: none; box-shadow: 0 8px 20px rgba(37, 117, 252, 0.3);">
+        Download RITVIO
+      </a>
+    </section>
+
+    <footer style="text-align: center; border-top: 1px solid #e0e0ee; padding-top: 1.5rem; font-size: 0.9rem; color: #6b6b85;">
+      RITVIO is free, open-source software released under the GPLv3 licence. Available for Windows, Android, and iOS beta.
+    </footer>
+
+  </div>
 </body>
 </html>
